@@ -59,6 +59,17 @@ export const Tables: React.FC = () => {
       children: "a.image-link",
       pswpModule: () => import("photoswipe"),
     });
+    lightbox.on("tapAction", (event) => {
+      const target = event.originalEvent.target;
+      // PhotoSwipe treats these elements as the backdrop for mouse clicks.
+      if (
+        target instanceof Element &&
+        target.matches(".pswp__item, .pswp__zoom-wrap")
+      ) {
+        event.preventDefault();
+        lightbox.pswp?.close();
+      }
+    });
     lightbox.init();
     return () => {
       lightbox.destroy();
